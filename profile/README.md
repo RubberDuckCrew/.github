@@ -12,21 +12,21 @@ At the heart of it all, we believe in teamwork, curiosity, and the occasional "q
 
 Here are the main active projects under the RubberDuckCrew umbrella:
 
-| Project | Description |
-| ------- | ----------- |
-| [**gitdone**](https://github.com/RubberDuckCrew/gitdone) | Store your todos in GitHub issues. An Android app built with Flutter & Dart. |
-| [**artifact2pr**](https://github.com/RubberDuckCrew/artifact2pr) | A GitHub Action that posts links to build artifacts as comments on pull requests. |
-| [**github_flutter**](https://github.com/RubberDuckCrew/github_flutter) | A GitHub client library for Dart, forked from github.dart. |
-| [**flutter-workflow**](https://github.com/RubberDuckCrew/flutter-workflow) | A centralized workflow for linting, building and releasing Flutter apps. |
+| Project                                                                    | Description                                                                       |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [**gitdone**](https://github.com/RubberDuckCrew/gitdone)                   | Store your todos in GitHub issues. An Android app built with Flutter & Dart.      |
+| [**artifact2pr**](https://github.com/RubberDuckCrew/artifact2pr)           | A GitHub Action that posts links to build artifacts as comments on pull requests. |
+| [**github_flutter**](https://github.com/RubberDuckCrew/github_flutter)     | A GitHub client library for Dart, forked from github.dart.                        |
+| [**flutter-workflow**](https://github.com/RubberDuckCrew/flutter-workflow) | A centralized workflow for linting, building and releasing Flutter apps.          |
 
 ## Getting Involved 🤝
 
-We're always open to new ideas and new people from all walks of life who want to join our little pond. Whether you want to:
+We welcome contributions from everyone! Whether you want to:
 
-- Report issues
-- Request new features
-- Submit pull requests
-- Help with documentation
+-   Report issues
+-   Request new features
+-   Submit pull requests
+-   Help with documentation
 
 Please start by reading our [Contributing Guide](https://rubberduckcrew.pages.dev/contributing/) to understand our workflows and code standards.
 
