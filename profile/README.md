@@ -4,7 +4,7 @@ Welcome to the **RubberDuckCrew** GitHub organization, with a touch of quack.
 
 ## About us ℹ️
 
-We're a group of computer science students who teamed up for a student project. We create practical (and sometimes quirky) tools for developers, learn new technologies along the way, and have fun doing it.
+What started as a student project has grown into our little pond for side projects. We create practical (and sometimes quirky) tools for developers, learn new technologies along the way, and have fun doing it.
 
 At the heart of it all, we believe in teamwork, curiosity, and the occasional "quack" of inspiration. If it floats, we'll try to sail it; if it sinks, we'll debug it.
 
