@@ -1,26 +1,23 @@
 # RubberDuckCrew 🦆
 
-Welcome to the **RubberDuckCrew** GitHub organization with a touch of quack.
+Welcome to the **RubberDuckCrew** GitHub organization, with a touch of quack.
 
-## About RubberDuckCrew ℹ️
+## About us ℹ️
 
-We are a flock of computer science students paddling together through the vast ocean of code as part of a student project.
-Our mission? To learn, build, and occasionally splash around while creating practical and quirky tools for developers.
-We’re always open to new ideas, fresh challenges, shiny technologies - and new people from all walks of life who want to join our little pond.
-If it floats, we’ll try to sail it; if it sinks, we’ll debug it.
-At the heart of it all, we believe in teamwork, curiosity, and the occasional "quack" of inspiration.
+What started as a student project has grown into our little pond for side projects. We create practical (and sometimes quirky) tools for developers, learn new technologies along the way, and have fun doing it.
+
+At the heart of it all, we believe in teamwork, curiosity, and the occasional "quack" of inspiration. If it floats, we'll try to sail it; if it sinks, we'll debug it.
 
 ## Our Projects 🛠️
 
 Here are the main active projects under the RubberDuckCrew umbrella:
 
-| Project            | Description                                                                                  | Link                                                                                         |
-| ------------------ | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| **gitdone**        | Store your todos in GitHub issues - Android app built with Flutter & Dart.                   | [github.com/RubberDuckCrew/gitdone](https://github.com/RubberDuckCrew/gitdone)               |
-| **artifact2pr**    | A GitHub Action to automatically post links to build artifacts as comments on pull requests. | [github.com/RubberDuckCrew/artifact2pr](https://github.com/RubberDuckCrew/artifact2pr)       |
-| **github_flutter** | GitHub Client Library for Dart (Forked from github.dart).                                    | [github.com/RubberDuckCrew/github_flutter](https://github.com/RubberDuckCrew/github_flutter) |
-| **flutter-workflow** | Centralized flutter workflow used for linting, building and releasing.                                    | [github.com/RubberDuckCrew/flutter-workflow](https://github.com/RubberDuckCrew/flutter-workflow) |
-
+| Project                                                                    | Description                                                                       |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [**gitdone**](https://github.com/RubberDuckCrew/gitdone)                   | Store your todos in GitHub issues. An Android app built with Flutter & Dart.      |
+| [**artifact2pr**](https://github.com/RubberDuckCrew/artifact2pr)           | A GitHub Action that posts links to build artifacts as comments on pull requests. |
+| [**github_flutter**](https://github.com/RubberDuckCrew/github_flutter)     | A GitHub client library for Dart, forked from github.dart.                        |
+| [**flutter-workflow**](https://github.com/RubberDuckCrew/flutter-workflow) | A centralized workflow for linting, building and releasing Flutter apps.          |
 
 ## Getting Involved 🤝
 
