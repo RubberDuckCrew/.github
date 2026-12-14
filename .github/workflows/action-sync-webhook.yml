@@ -34,7 +34,7 @@ jobs:
           private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
 
       - name: Webhook Sync
-        uses: Friedinger/webhook-sync@1812ab779ab1b18b67a2eced1ebdd5451a0bdb6c # v1.0.4
+        uses: Friedinger/webhook-sync@d1e33e85350e77c1d0d4d10e75f066f21d7aa7a9 # v1.0.5
         if: ${{ steps.app-token.outputs.token }}
         with:
           github-token: ${{ steps.app-token.outputs.token }}
