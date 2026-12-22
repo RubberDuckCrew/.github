@@ -10,7 +10,7 @@ Start commit messages with an emoji from [gitmoji](https://gitmoji.dev/) that sh
 
 ## Branch names
 
-Start branch names with one of these prefixes, for example `feature/user-authentication`. Pull requests get the matching label automatically.
+Start branch names with one of these prefixes, for example `feature/user-authentication`. Pull requests get the matching label automatically, except those from forks, where maintainers add it by hand.
 
 | Prefix      | Use for                                                | Label            |
 | ----------- | ------------------------------------------------------ | ---------------- |
