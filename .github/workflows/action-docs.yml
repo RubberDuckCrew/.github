@@ -33,6 +33,7 @@ jobs:
   build:
     name: Build docs
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     defaults:
       run:
@@ -76,6 +77,7 @@ jobs:
     needs: build
     if: ${{ ( github.ref == 'refs/heads/main' || contains(github.event.pull_request.labels.*.name, '🚀 Request Deploy') ) && needs.build.outputs.secrets_available }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     permissions:
       contents: read
