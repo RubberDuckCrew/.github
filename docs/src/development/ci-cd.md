@@ -124,6 +124,8 @@ jobs:
 
 By default, all rules of the `default` profile apply. To check only for errors, set the `profile` input to `correctness`.
 
+The shared configuration replaces a configuration file in the individual repository, such as `.github/arbitre.yaml` or `.github/actionlint.yaml`. When you migrate from Actionlint, delete that file and move settings that are still needed, such as ignored rules or labels of self-hosted runners, to the shared `arbitre.yaml`.
+
 To run arbitre locally, [install it](https://arbitre.jdx.dev/install), for example with `mise use -g arbitre`. Then download the shared configuration and run arbitre in the root of the repository:
 
 ```shell
