@@ -20,6 +20,7 @@ jobs:
   add-to-project:
     name: Add issue to project
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check if secrets are available
         id: check-secrets
@@ -33,6 +34,8 @@ jobs:
         with:
           client-id: ${{ inputs.bot-app-id }}
           private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+          permission-issues: read
+          permission-organization-projects: write
 
       - name: Add to project
         uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05 # v2.0.1

@@ -97,36 +97,41 @@ The `enforce-labels` job of [`action-conventions.yml`](https://github.com/Rubber
 
 The `enforce-branch-names` job of [`action-conventions.yml`](https://github.com/RubberDuckCrew/.github/blob/main/.github/workflows/action-conventions.yml) checks that the pull request branch name matches our [Branch naming](/contributing/conventions#branch-naming) conventions. Therefore, the allowed branch naming patterns are defined in [`branches.yml`](https://github.com/RubberDuckCrew/.github/blob/main/configs/conventions/branches.yml).
 
-## Actionlint
+## Workflow Linting
 
-Actionlint is a linter for GitHub Actions workflows. It helps to ensure that your workflow files are valid and follow best practices.
+We lint our GitHub Actions workflows with [arbitre](https://arbitre.jdx.dev). It helps to ensure that the workflow files are valid, secure and follow best practices.
 
-To run Actionlint automatically we use a GitHub Action workflow that is defined globally in [`action-actionlint.yml`](https://github.com/RubberDuckCrew/.github/blob/main/.github/workflows/action-actionlint.yml). In each individual repository, enable it by creating a `.github/workflows/actionlint.yml` file that uses the global workflow:
+To run arbitre automatically we use a GitHub Action workflow that is defined globally in [`action-lint-workflows.yml`](https://github.com/RubberDuckCrew/.github/blob/main/.github/workflows/action-lint-workflows.yml). It uses our shared configuration in [`arbitre.yaml`](https://github.com/RubberDuckCrew/.github/blob/main/actions/lint-workflows/arbitre.yaml). In each individual repository, enable it by creating a `.github/workflows/lint-workflows.yml` file that uses the global workflow:
 
 ```yml
-name: Actionlint
+name: Lint workflows
 
 on:
     pull_request:
         paths: [.github/workflows/**]
 
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
 jobs:
     run:
-        uses: RubberDuckCrew/.github/.github/workflows/action-actionlint.yml@main
+        uses: RubberDuckCrew/.github/.github/workflows/action-lint-workflows.yml@main
 ```
 
-To run Actionlint locally, you have two options:
+By default, all rules of the `default` profile apply. To check only for errors, set the `profile` input to `correctness`.
 
-1. **Direct installation:** Install Actionlint directly on your system. See the [Actionlint documentation](https://github.com/rhysd/actionlint/blob/v1.7.7/docs/install.md) for installation instructions.
+The shared configuration replaces a configuration file in the individual repository, such as `.github/arbitre.yaml` or `.github/actionlint.yaml`. When you migrate from Actionlint, delete that file and move settings that are still needed, such as ignored rules or labels of self-hosted runners, to the shared `arbitre.yaml`.
 
-2. **Using a container image:** Use a container image with Actionlint already installed. Run the following command:
+To run arbitre locally, [install it](https://arbitre.jdx.dev/install), for example with `mise use -g arbitre`. Then download the shared configuration and run arbitre in the root of the repository:
 
-    ```shell
-    podman run --rm -v .:/repo --workdir /repo rhysd/actionlint:latest -color
-    ```
-
-    > [!NOTE]
-    > If you are using Docker, replace `podman` with `docker` in the command above.
+```shell
+curl -sSfo /tmp/arbitre.yaml https://raw.githubusercontent.com/RubberDuckCrew/.github/refs/heads/main/actions/lint-workflows/arbitre.yaml
+arbitre --config-file /tmp/arbitre.yaml
+```
 
 ## Add project
 

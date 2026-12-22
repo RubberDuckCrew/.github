@@ -7,6 +7,7 @@ jobs:
   close:
     name: Close issue or pull request
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     permissions:
       issues: write
@@ -22,6 +23,7 @@ jobs:
   close-pr:
     name: Close pull request
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     if: github.event_name == 'pull_request'
 
     permissions:
