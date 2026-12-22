@@ -1,0 +1,34 @@
+name: Check and Release
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('Check and Release {0}', inputs.version) || 'Check' }}
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "The version to release (e.g., 1.2.3 or v1.2.3)."
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'workflow_dispatch' && github.run_id) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint-workflows:
+    # uses: RubberDuckCrew/.github/.github/workflows/action-lint-workflows.yml@main
+    uses: $/.github/workflows/action-lint-workflows.yml
+
+  release:
+    name: Release
+    if: github.event_name == 'workflow_dispatch'
+    needs: lint-workflows
+    uses: Friedinger/release-workflow/.github/workflows/action-release.yml@15c535947c4ead9a7cf593ed048385c4c797496e # v2.0.0
+    permissions:
+      contents: write
+    with:
+      version: ${{ inputs.version }}
