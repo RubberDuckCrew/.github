@@ -1,8 +1,6 @@
 <div align="center">
-  <img src="docs/public/logo.svg" alt="RubberDuckCrew Logo" width="200"/>
+  <img src="docs/logo.svg" alt="RubberDuckCrew Logo" width="200"/>
   <br>
-  <a href="https://rubberduckcrew.pages.dev" target="_blank">
-    <img alt="GitHub deployments" src="https://img.shields.io/github/deployments/RubberDuckCrew/.github/production?label=Documentation%20Deployment"></a>
   <a href="https://github.com/RubberDuckCrew/.github/blob/main/LICENSE" target="_blank">
     <img src="https://img.shields.io/github/license/RubberDuckCrew/.github" alt="MIT License"/></a>
 </div>
@@ -11,30 +9,15 @@
 
 This repository contains organization-wide resources for the RubberDuckCrew GitHub organization. It is not a codebase for a specific project, but rather a central place for documentation, configuration templates, and shared guidelines.
 
-## 🎯 Purpose
-
--   Store general documentation for all RubberDuckCrew projects
--   Provide configuration templates (e.g., Renovate, rulesets)
--   Share contribution guidelines and conventions
--   Host assets for organization-wide use
-
 ## 🗂️ Structure
 
--   `docs/`: General documentation, including contribution guides and conventions (powered by VitePress)
--   `configs/`: Configuration templates for tools like Renovate and rulesets
--   `profile/`: Organization profile README
+-   [`docs/`](docs): Our [conventions](docs/conventions.md) and how to use the [shared workflows](docs/shared-workflows.md)
+-   [`.github/workflows/`](.github/workflows): Reusable workflows, their file names start with `action-`
+-   [`actions/`](actions): Shared composite actions
+-   [`configs/`](configs): Shared configuration for conventions, Renovate and rulesets
+-   [`profile/`](profile/README.md): Profile README of the organization
 
-## 📚 Documentation
-
-Documentation is written in Markdown and served using [VitePress](https://vitepress.dev/).
-
-You can find the published documentation at: [rubberduckcrew.pages.dev](https://rubberduckcrew.pages.dev)
-
-To run the documentation locally, navigate to the `docs` directory and execute:
-
-```sh
-npm run dev
-```
+The [contributing guide](.github/CONTRIBUTING.md), the [Code of Conduct](.github/CODE_OF_CONDUCT.md) and the issue templates in `.github/` apply to all repositories that don't have their own.
 
 ## 👥 Contributors
 
