@@ -8,13 +8,12 @@ on:
         required: false
         type: string
 
-permissions:
-  issues: write
-
 jobs:
   labels:
     name: Sync labels
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
 
     steps:
       - name: Checkout additional config
