@@ -101,25 +101,18 @@ The `enforce-branch-names` job of [`action-conventions.yml`](https://github.com/
 
 We lint our GitHub Actions workflows with [arbitre](https://arbitre.jdx.dev). It helps to ensure that the workflow files are valid, secure and follow best practices.
 
-To run arbitre automatically we use a GitHub Action workflow that is defined globally in [`action-lint-workflows.yml`](https://github.com/RubberDuckCrew/.github/blob/main/.github/workflows/action-lint-workflows.yml). It uses our shared configuration in [`arbitre.yaml`](https://github.com/RubberDuckCrew/.github/blob/main/actions/lint-workflows/arbitre.yaml). In each individual repository, enable it by creating a `.github/workflows/lint-workflows.yml` file that uses the global workflow:
+To run arbitre automatically we use a GitHub Action workflow that is defined globally in [`action-lint-workflows.yml`](https://github.com/RubberDuckCrew/.github/blob/main/.github/workflows/action-lint-workflows.yml). It uses our shared configuration in [`arbitre.yaml`](https://github.com/RubberDuckCrew/.github/blob/main/actions/lint-workflows/arbitre.yaml). In each individual repository, enable it by adding a job to the main workflow, for example `.github/workflows/check-release.yml`. Jobs that release or deploy should depend on it, so that they only run if the lint passed:
 
 ```yml
-name: Lint workflows
-
-on:
-    pull_request:
-        paths: [.github/workflows/**]
-
-permissions:
-    contents: read
-
-concurrency:
-    group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-    cancel-in-progress: true
-
 jobs:
-    run:
+    lint-workflows:
         uses: RubberDuckCrew/.github/.github/workflows/action-lint-workflows.yml@main
+        permissions:
+            contents: read
+
+    release:
+        needs: lint-workflows
+        # ...
 ```
 
 By default, all rules of the `default` profile apply. To check only for errors, set the `profile` input to `correctness`.
