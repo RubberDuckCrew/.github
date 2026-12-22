@@ -32,6 +32,7 @@ jobs:
         with:
           client-id: ${{ inputs.bot-app-id }}
           private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+          permission-repository-hooks: write
 
       - name: Webhook Sync
         uses: Friedinger/webhook-sync@d1e33e85350e77c1d0d4d10e75f066f21d7aa7a9 # v1.0.5
