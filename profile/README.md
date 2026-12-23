@@ -28,7 +28,7 @@ We welcome contributions from everyone! Whether you want to:
 -   Submit pull requests
 -   Help with documentation
 
-Please start by reading our [Contributing Guide](https://rubberduckcrew.pages.dev/contributing/) to understand our workflows and code standards.
+Please start by reading our [Contributing Guide](https://github.com/RubberDuckCrew/.github/blob/main/.github/CONTRIBUTING.md) to understand our workflows and code standards.
 
 ## Contact & Support 📞
 
