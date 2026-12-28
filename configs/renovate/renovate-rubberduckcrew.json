@@ -54,8 +54,10 @@
   "commitMessagePrefix": "⬆️",
   "commitMessageAction": "Upgrade",
   "labels": ["📌 Dependencies"],
-  "dependencyDashboardTitle": "📌 Dependency Dashboard",
-  "dependencyDashboardLabels": ["📌 Dependencies"],
+  "dependencyDashboard": {
+    "title": "📌 Dependency Dashboard",
+    "labels": ["📌 Dependencies"]
+  },
   "vulnerabilityAlerts": {
     "enabled": true,
     "labels": ["📌 Dependencies", "🔒️ Security"],

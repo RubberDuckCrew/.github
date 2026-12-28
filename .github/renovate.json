@@ -2,5 +2,23 @@
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": [
         "github>RubberDuckCrew/.github//configs/renovate/renovate-rubberduckcrew.json"
+    ],
+    "packageRules": [
+        {
+            "description": "The config validator releases very often, so only update it weekly (majors are not limited)",
+            "matchPackageNames": ["@suzuki-shunsuke/renovate-config-validator"],
+            "matchUpdateTypes": ["minor", "patch"],
+            "extends": ["schedule:earlyMondays"]
+        }
+    ],
+    "customManagers": [
+        {
+            "description": "Update versions annotated with a renovate comment in workflow inputs",
+            "customType": "regex",
+            "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+            "matchStrings": [
+                "# renovate: datasource=(?<datasource>[a-z-]+?) depName=(?<depName>\\S+?)\\s+[A-Za-z0-9_-]+?:\\s*[\"']?(?<currentValue>[^\\s\"']+?)[\"']?\\s"
+            ]
+        }
     ]
 }
