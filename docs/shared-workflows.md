@@ -33,4 +33,6 @@ Extend the [shared configuration](../configs/renovate/renovate-rubberduckcrew.js
 }
 ```
 
+It also pins and updates the actions and reusable workflows in `uses:` lines of `README.md` files.
+
 It pins dependencies to exact versions. In libraries, turn that off with `"rangeStrategy": "auto"`, because pinning can [cause conflicts](https://docs.renovatebot.com/dependency-pinning/#ranges-for-libraries) in the projects that use them.
